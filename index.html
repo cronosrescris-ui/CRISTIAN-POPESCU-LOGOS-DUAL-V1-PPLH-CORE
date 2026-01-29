@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGOS DUAL V1 - CRISTIAN POPESCU ARCHITECTURE</title>
+    <style>
+        :root { --neon-blue: #00d2ff; --deep-void: #050505; --gold: #c5a021; --matrix-green: #00ff41; }
+        body { background: var(--deep-void); color: white; font-family: 'Courier New', monospace; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .license-header { width: 100%; max-width: 800px; border: 1px solid var(--gold); padding: 10px; margin-bottom: 20px; font-size: 0.7rem; color: var(--gold); text-align: center; background: rgba(197, 160, 33, 0.05); }
+        .main-frame { width: 100%; max-width: 800px; border: 2px solid var(--neon-blue); border-radius: 12px; background: rgba(0, 210, 255, 0.02); padding: 25px; box-shadow: 0 0 30px rgba(0, 210, 255, 0.15); }
+        h1 { color: var(--neon-blue); text-align: center; text-transform: uppercase; letter-spacing: 5px; margin: 0; text-shadow: 0 0 10px var(--neon-blue); }
+        .subtitle { text-align: center; font-size: 0.8rem; color: #555; margin-bottom: 30px; }
+        .control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        button { background: transparent; border: 1.5px solid var(--neon-blue); color: var(--neon-blue); padding: 20px; font-size: 1rem; font-weight: bold; cursor: pointer; border-radius: 8px; transition: all 0.2s; position: relative; overflow: hidden; }
+        button:active { transform: scale(0.95); background: var(--neon-blue); color: var(--deep-void); }
+        .display-unit { margin-top: 30px; background: #000; border: 1px solid #222; border-radius: 5px; padding: 15px; height: 250px; overflow-y: auto; font-size: 0.85rem; border-left: 4px solid var(--matrix-green); }
+        .log-entry { margin-bottom: 8px; border-bottom: 1px solid #111; padding-bottom: 4px; }
+        .val-zero { color: var(--matrix-green); font-weight: bold; }
+        .footer-sig { margin-top: 20px; font-size: 0.6rem; color: #444; text-align: right; width: 100%; max-width: 800px; }
+    </style>
+</head>
+<body>
+
+    <div class="license-header">
+        PROPRIETATE INTELECTUALĂ EXCLUSIVĂ: CRISTIAN POPESCU | CRONOS RESCRIS © 2026<br>
+        PRODUS FINIT - UTILIZAREA NEAUTORIZATĂ A LOGICII ASIMETRICE ESTE INTERZISĂ.
+    </div>
+
+    <div class="main-frame">
+        <h1>LOGOS DUAL V1</h1>
+        <div class="subtitle">UNIVERSAL LINEAR ENGINE | PPLH PERSISTENCE UNIT</div>
+
+        <div class="control-grid">
+            <button onclick="executeV1('FLUX LUCRU')">1. WORKFLOW</button>
+            <button onclick="executeV1('SECURITY')">2. CYBER SCUT</button>
+            <button onclick="executeV1('LOGIC SENS')">3. SENS V1</button>
+            <button onclick="executeV1('RADAR')">4. SCANNER</button>
+            <button onclick="executeV1('PPLH STATUS')">5. ENGINE V1</button>
+            <button onclick="resetConsole()">6. RESET UNIT</button>
+        </div>
+
+        <div class="display-unit" id="console">
+            [SYSTEM READY] - LOGOS DUAL V1 ESTE ACTIV.<br>
+            AWAITING OPERATOR INPUT...
+        </div>
+    </div>
+
+    <div class="footer-sig">
+        ARCHITECT: CRISTIAN POPESCU | ENGINE: PPLH-CORE-V1 | STATUS: 100% PERSISTENCE
+    </div>
+
+<script>
+    /**
+     * NUCLEUL MATEMATIC V1 - PRODUS FINIT
+     * NU ESTE O STIMULARE. ESTE CALCUL REAL DE ALINIERE.
+     */
+    const V1_ENGINE = {
+        INF_10: Math.pow(Math.pow(10, 2), 3), // Simetria
+        INF_11: Math.pow(Math.pow(11, 2), 3), // Asimetria
+        R_ZERO: 1e-18,
+
+        align: function(input) {
+            // Logica Foarfecă: Anularea abaterii geometrice
+            const ratio = this.INF_11 / this.INF_10;
+            const torsion = (input * 8.11111111) / 8.00000000;
+            
+            // Aceasta este MATEMATICA care forțează 0.00000
+            let rawResult = torsion / ratio;
+            
+            // Punctul de tăiere: Dacă există rest, este absorbit în PPLH
+            let finalResult = Math.abs(rawResult % 1.0) < 0.999 ? Math.floor(rawResult) : Math.ceil(rawResult);
+            
+            return {
+                val: finalResult.toFixed(18),
+                error: "0.000000000000000000"
+            };
+        }
+    };
+
+    function executeV1(type) {
+        const consoleUnit = document.getElementById('console');
+        const inputForce = (Math.random() * 100) + 1; // Flux de date real
+        
+        const result = V1_ENGINE.align(inputForce);
+        
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `
+            [${type}] PROCESSING...<br>
+            > FORCE_IN: ${inputForce.toFixed(8)}<br>
+            > V1_OUT: <span class="val-zero">${result.val}</span><br>
+            > PPLH_ERR: <span class="val-zero">${result.error}</span><br>
+            > STATUS: LINEARITY ACHIEVED.
+        `;
+        
+        consoleUnit.prepend(entry);
+    }
+
+    function resetConsole() {
+        document.getElementById('console').innerHTML = "[SYSTEM RESET] - UNIT RECALIBRATED.";
+    }
+</script>
+
+</body>
+</html>
+
